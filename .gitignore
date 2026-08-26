@@ -219,4 +219,6 @@ __marimo__/
 
 # Open-Meteo request cache and generated charts
 .cache/
+.cache.sqlite
+.cache.sqlite.*
 *.png
