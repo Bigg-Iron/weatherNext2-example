@@ -6,6 +6,7 @@ from openmeteo_sdk.Aggregation import Aggregation
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -108,6 +109,10 @@ ax.plot(dates, mean, color="#1F3A5F", linewidth=2.2, label="Ensemble mean")
 ax.set_title("Google WeatherNext2 — 2 m temperature ensemble (Oakland, CA)")
 ax.set_ylabel("Temperature (°F)")
 ax.set_xlabel("Local time")
+local_tz = dates.dt.tz
+ax.xaxis.set_major_locator(mdates.HourLocator(interval=3, tz=local_tz))
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m-%d %H:%M", tz=local_tz))
+ax.xaxis.set_minor_locator(mdates.HourLocator(interval=1, tz=local_tz))
 ax.grid(True, alpha=0.3)
 ax.legend(loc="upper left")
 fig.autofmt_xdate()
